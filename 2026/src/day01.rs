@@ -11,8 +11,8 @@ impl Day for Day01 {
         let mut counts = [0; 1000];
 
         for line in input.lines() {
-            let val = line.parse::<usize>().unwrap();
-            counts[val] += 1;
+            let val = line.parse::<u32>().unwrap();
+            counts[val as usize] += 1;
         }
 
         let mut max_values = [(0, 0); 3];
