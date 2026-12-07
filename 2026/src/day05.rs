@@ -99,7 +99,7 @@ impl Button {
                     if d == a as u32 {
                         out += b as u32 * place;
                     } else {
-                        out += d as u32 * place;
+                        out += d * place;
                     }
                     num /= 10;
                     place *= 10;
