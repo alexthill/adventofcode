@@ -14,14 +14,14 @@ impl Day for Day09 {
         let w = input.lines().next().unwrap().len() + 2;
         let mut map = Vec::with_capacity(w * h);
 
-        map.extend(iter::repeat(b'*').take(w - 1));
+        map.extend(iter::repeat_n(b'*', w - 1));
         map.push(b'\n');
         for line in input.lines() {
             map.push(b'*');
             map.extend(line.bytes());
             map.push(b'\n');
         }
-        map.extend(iter::repeat(b'*').take(w - 1));
+        map.extend(iter::repeat_n(b'*', w - 1));
         map.push(b'\n');
 
         fn solve_part1(map: &mut [u8], w: usize, h: usize) -> u32 {
@@ -95,7 +95,7 @@ impl Day for Day09 {
 
                 let i = i as i32;
                 let mut fits = None;
-                for new_ch in [b'-', b'|', b'F', b'7', b'L', b'J'] {
+                for new_ch in *b"-|F7LJ" {
                     let adj = [-1, -(w as i32), 1, (w as i32)]
                         .map(|d| Tile(map[(i + d) as usize]));
                     if !Tile(new_ch).would_fit(adj) {
